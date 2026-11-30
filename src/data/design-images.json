@@ -1,0 +1,334 @@
+{
+  "new-graduate": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 390,
+      "height": 14200,
+      "chunks": [
+        {
+          "src": "/designs/new-graduate/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/new-graduate/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/new-graduate/sp-3.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/new-graduate/sp-4.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/new-graduate/sp-5.webp",
+          "height": 2200
+        }
+      ],
+      "preview": {
+        "src": "/designs/new-graduate/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "ai-career-diagnosis": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 375,
+      "height": 6116,
+      "chunks": [
+        {
+          "src": "/designs/ai-career-diagnosis/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/ai-career-diagnosis/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/ai-career-diagnosis/sp-3.webp",
+          "height": 116
+        }
+      ],
+      "preview": {
+        "src": "/designs/ai-career-diagnosis/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "sales-lp": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 400,
+      "height": 9362,
+      "chunks": [
+        {
+          "src": "/designs/sales-lp/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/sales-lp/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/sales-lp/sp-3.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/sales-lp/sp-4.webp",
+          "height": 362
+        }
+      ],
+      "preview": {
+        "src": "/designs/sales-lp/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "care-home": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 390,
+      "height": 8888,
+      "chunks": [
+        {
+          "src": "/designs/care-home/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/care-home/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/care-home/sp-3.webp",
+          "height": 2888
+        }
+      ],
+      "preview": {
+        "src": "/designs/care-home/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "lervan-lp": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 375,
+      "height": 18326,
+      "chunks": [
+        {
+          "src": "/designs/lervan-lp/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/lervan-lp/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/lervan-lp/sp-3.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/lervan-lp/sp-4.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/lervan-lp/sp-5.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/lervan-lp/sp-6.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/lervan-lp/sp-7.webp",
+          "height": 326
+        }
+      ],
+      "preview": {
+        "src": "/designs/lervan-lp/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "startup-lp": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 393,
+      "height": 10009,
+      "chunks": [
+        {
+          "src": "/designs/startup-lp/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/startup-lp/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/startup-lp/sp-3.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/startup-lp/sp-4.webp",
+          "height": 1009
+        }
+      ],
+      "preview": {
+        "src": "/designs/startup-lp/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "perk-recruit": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 375,
+      "height": 7390,
+      "chunks": [
+        {
+          "src": "/designs/perk-recruit/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/perk-recruit/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/perk-recruit/sp-3.webp",
+          "height": 1390
+        }
+      ],
+      "preview": {
+        "src": "/designs/perk-recruit/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "office-agent": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 375,
+      "height": 7742,
+      "chunks": [
+        {
+          "src": "/designs/office-agent/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/office-agent/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/office-agent/sp-3.webp",
+          "height": 1742
+        }
+      ],
+      "preview": {
+        "src": "/designs/office-agent/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "it-agent": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 375,
+      "height": 6475,
+      "chunks": [
+        {
+          "src": "/designs/it-agent/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/it-agent/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/it-agent/sp-3.webp",
+          "height": 475
+        }
+      ],
+      "preview": {
+        "src": "/designs/it-agent/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
+  "resume-app": [
+    {
+      "id": "fv-pc",
+      "device": "pc",
+      "label": "PC・ファーストビュー",
+      "width": 1440,
+      "height": 900,
+      "chunks": [
+        {
+          "src": "/designs/resume-app/fv-pc-1.webp",
+          "height": 900
+        }
+      ],
+      "preview": {
+        "src": "/designs/resume-app/fv-pc-preview.webp",
+        "height": 900
+      }
+    },
+    {
+      "id": "fv-sp",
+      "device": "sp",
+      "label": "スマホ・ファーストビュー",
+      "width": 390,
+      "height": 844,
+      "chunks": [
+        {
+          "src": "/designs/resume-app/fv-sp-1.webp",
+          "height": 844
+        }
+      ],
+      "preview": {
+        "src": "/designs/resume-app/fv-sp-preview.webp",
+        "height": 844
+      }
+    },
+    {
+      "id": "answers",
+      "device": "board",
+      "label": "入力画面（抜粋）",
+      "width": 760,
+      "height": 3421,
+      "chunks": [
+        {
+          "src": "/designs/resume-app/answers-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/resume-app/answers-2.webp",
+          "height": 421
+        }
+      ],
+      "preview": {
+        "src": "/designs/resume-app/answers-preview.webp",
+        "height": 1800
+      }
+    }
+  ]
+}

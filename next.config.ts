@@ -1,0 +1,14 @@
+import type { NextConfig } from "next";
+
+// ユーザーサイト（ITONAOHITO.github.io）ならベースパスは不要。
+// プロジェクトサイト（/portfolio など）で公開するときだけ NEXT_PUBLIC_BASE_PATH を設定する。
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  basePath,
+};
+
+export default nextConfig;
