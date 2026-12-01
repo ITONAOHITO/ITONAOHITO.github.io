@@ -6,6 +6,7 @@ import {
   SHAPES,
   damp,
   detailKeyframes,
+  homeAnchors,
   homeKeyframes,
   isShape,
   layoutFor,
@@ -19,6 +20,8 @@ import {
   toneColors,
   toneCss,
   topTwo,
+  SECTION_LEAVE,
+  TITLE_ARRIVE,
   type ShapeName,
 } from "@/lib/scene/keyframes";
 
@@ -204,5 +207,66 @@ describe("色（背景と立体）", () => {
 
   it("事例の帯と詳細ページで、立体の色合いが同じ", () => {
     WORKS.forEach((shape, i) => expect(stateAt(F + i, frames).hue).toBeCloseTo(detailKeyframes("wide", shape)[0].hue));
+  });
+});
+
+describe("homeAnchors（形が変わる位置）", () => {
+  // 1画面 900px。最初の画面 0〜900、実績 900〜6000、そのあとに4つのセクションとお問い合わせ
+  const viewport = 900;
+  const sections = [
+    { titleTop: 6200, bottom: 8000 },
+    { titleTop: 8200, bottom: 9400 },
+    { titleTop: 9600, bottom: 10800 },
+    { titleTop: 11000, bottom: 12000 },
+  ];
+  const measure = {
+    viewport,
+    hero: { center: 450, bottom: 900 },
+    works: { titleTop: 1100, headCenter: 1300, bottom: 6000 },
+    bands: WORKS.map((_, i) => ({ center: 1800 + i * 560, hold: 50 })),
+    sections,
+    contact: { titleTop: 12200, center: 12800 },
+    pageEnd: 13200,
+  };
+  const anchors = homeAnchors(measure);
+  const frames = homeKeyframes("wide", WORKS);
+  /** 見出しの上端・セクションの下端が、画面の高さ y（0〜1）にあるときの進み具合 */
+  const progressWhen = (edge: number, y: number) => sectionProgress(anchors, edge - y * viewport + viewport / 2);
+
+  it("状態の数と基準の数が同じで、基準は上から順に並ぶ", () => {
+    expect(anchors).toHaveLength(frames.length);
+    const flat = anchors.flatMap((a) => (typeof a === "number" ? [a] : [a[0], a[1]]));
+    flat.slice(1).forEach((v, i) => expect(v).toBeGreaterThanOrEqual(flat[i]));
+  });
+
+  it("見出しが画面に来たときには、そのセクションの形に変わり終えている", () => {
+    const n = WORKS.length;
+    sections.forEach((s, i) => {
+      expect(progressWhen(s.titleTop, TITLE_ARRIVE)).toBe(F + n + i);
+      // 見出しがもっと上へ来ても、形はそのまま
+      expect(progressWhen(s.titleTop, 0.3)).toBe(F + n + i);
+    });
+    expect(progressWhen(measure.contact.titleTop, TITLE_ARRIVE)).toBe(F + n + 4);
+    expect(progressWhen(measure.works.titleTop, TITLE_ARRIVE)).toBe(1);
+  });
+
+  it("セクションの終わりが見えるまでは形を止め、そこから次のセクションの見出しまでの間に変わる", () => {
+    const n = WORKS.length;
+    sections.forEach((s, i) => {
+      // 終わりが見える直前までは、そのセクションの形のまま
+      expect(progressWhen(s.bottom, SECTION_LEAVE + 0.05)).toBe(F + n + i);
+      // 終わりと次の見出しの間では、変わっている途中
+      const between = progressWhen(s.bottom, SECTION_LEAVE - 0.1);
+      expect(between).toBeGreaterThan(F + n + i);
+      expect(between).toBeLessThan(F + n + i + 1);
+    });
+  });
+
+  it("最後の帯の形は、帯が中央を過ぎるまで保ち、デザインの見出しまでに絵筆になる", () => {
+    const n = WORKS.length;
+    const last = measure.bands[n - 1];
+    expect(sectionProgress(anchors, last.center + last.hold)).toBe(F + n - 1);
+    expect(sectionProgress(anchors, last.center + last.hold + 40)).toBeGreaterThan(F + n - 1);
+    expect(shapeOf(stateAt(progressWhen(sections[0].titleTop, TITLE_ARRIVE), frames).weights)).toBe("brush");
   });
 });

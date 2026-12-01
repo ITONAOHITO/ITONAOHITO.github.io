@@ -399,6 +399,64 @@ export function sectionProgress(anchors: readonly Anchor[], docY: number): numbe
   return spans.length - 1;
 }
 
+/** セクションの見出しの上端が、画面のこの高さ（上端0〜下端1）まで来たときには、そのセクションの形に変わり終えている */
+export const TITLE_ARRIVE = 0.7;
+/** セクションの下端が、画面のこの高さまで上がってきたら（終わりが見えたら）、次のセクションの形へ変わり始める */
+export const SECTION_LEAVE = 1.0;
+
+/** トップページの基準を決めるために、ページから測る位置（どれもページの先頭からの px） */
+export type HomeMeasure = {
+  /** 画面の高さ */
+  viewport: number;
+  hero: { center: number; bottom: number };
+  works: { titleTop: number; headCenter: number; bottom: number };
+  /** 事例の帯。center：帯の中心、hold：中心から上下にこの距離の間は形を止める */
+  bands: readonly { center: number; hold: number }[];
+  /** 実績のあとのセクション（お問い合わせより前） */
+  sections: readonly { titleTop: number; bottom: number }[];
+  contact: { titleTop: number; center: number };
+  /** ページの一番下までスクロールしたときの、画面中央の位置 */
+  pageEnd: number;
+};
+
+/**
+ * トップページの基準（homeKeyframes の状態と同じ並び）。
+ * どのセクションも、見出しが画面に来るまでに形が変わり終え、セクションの終わりが見えるまでその形のまま止める。
+ * 形が変わるのは、セクションの終わりから次のセクションの見出しまでの間だけ。
+ * 基準の位置は、画面中央の線（sectionProgress の docY）で表す。
+ */
+export function homeAnchors(m: HomeMeasure): Anchor[] {
+  const h = m.viewport;
+  // 見出しの上端が画面の TITLE_ARRIVE の高さに来たときの、画面中央の位置
+  const arrive = (titleTop: number) => titleTop + (0.5 - TITLE_ARRIVE) * h;
+  // セクションの下端が画面の SECTION_LEAVE の高さに来たときの、画面中央の位置
+  const leave = (bottom: number) => bottom + (0.5 - SECTION_LEAVE) * h;
+
+  const spans: [number, number][] = [];
+  // 前の基準と重ならないように並べる（短いセクションでは、止める間がなくなることもある）
+  const push = (start: number, end: number) => {
+    const s = spans.length > 0 ? Math.max(start, spans[spans.length - 1][1] + 1) : start;
+    spans.push([s, Math.max(s, end)]);
+  };
+
+  push(m.hero.center, leave(m.hero.bottom));
+  // 実績の見出し：見出しが来るまでに、見出しの下に小さく沈んだ最初の事例の形になる
+  push(arrive(m.works.titleTop), m.works.headCenter);
+  // 事例の帯：帯が中央にある間は止める。最後の帯の形は、実績の終わりが見えるまで保つ
+  m.bands.forEach((band, i) => {
+    const isLast = i === m.bands.length - 1;
+    push(
+      band.center - band.hold,
+      isLast ? Math.max(band.center + band.hold, leave(m.works.bottom)) : band.center + band.hold,
+    );
+  });
+  for (const section of m.sections) push(arrive(section.titleTop), leave(section.bottom));
+  // お問い合わせ：見出しが来るまでに輪になり、ページの一番下では輪のまま上へ寄る
+  push(arrive(m.contact.titleTop), m.contact.center);
+  push(m.pageEnd, m.pageEnd);
+  return spans.map(([start, end]) => (start === end ? start : ([start, end] as const)));
+}
+
 export function blendState(a: SceneState, b: SceneState, t: number): SceneState {
   return {
     weights: a.weights.map((w, i) => lerp(w, b.weights[i], t)),

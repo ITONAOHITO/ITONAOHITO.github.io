@@ -15,6 +15,7 @@ import {
   layoutFor,
   nearestTone,
   plainKeyframes,
+  homeAnchors,
   poseFor,
   sectionProgress,
   stateAt,
@@ -242,7 +243,14 @@ export function ScrollScene() {
       let height = 0;
       let frames: SceneState[] = plainKeyframes();
       let anchors: Anchor[] = [0];
-      const docTop = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
+      // ページの先頭からの位置。offsetTop を足し合わせて測り、transform を無視する
+      // （読み込み直後やページの切り替えで .page が下から上がってくる最中に測っても、位置がずれないように）
+      const docTop = (el: Element) => {
+        let y = 0;
+        for (let node = el as HTMLElement | null; node; node = node.offsetParent as HTMLElement | null)
+          y += node.offsetTop;
+        return y;
+      };
       const centerOf = (id: string, fallback: number) => {
         const el = document.getElementById(id);
         return el ? docTop(el) + el.getBoundingClientRect().height / 2 : fallback;
@@ -268,21 +276,28 @@ export function ScrollScene() {
             layout,
             bands.map((b) => b.shape),
           );
-          const top = centerOf("top", height / 2);
-          // 帯が画面の中央付近にある間は、その事例の形のまま止めておく（形が変わり切ってから次の帯へ移る）
-          const bandSpans = bands.map((b) => {
-            const center = b.top + b.height / 2;
-            const hold = b.height * BAND_HOLD;
-            return [center - hold, center + hold] as const;
+          // セクションの見出し（なければセクションの上端）と、セクションの下端
+          const section = (id: string) => {
+            const el = document.getElementById(id);
+            const head = el?.querySelector(".section-head, .contact__eyebrow");
+            const top = el ? docTop(el) : 0;
+            const titleTop = head ? docTop(head) : top;
+            const bottom = el ? top + el.getBoundingClientRect().height : top;
+            const headCenter = head ? titleTop + head.getBoundingClientRect().height / 2 : titleTop;
+            return { titleTop, bottom, headCenter, center: (top + bottom) / 2 };
+          };
+          const hero = section("top");
+          const works = section("works");
+          anchors = homeAnchors({
+            viewport: height,
+            hero: { center: centerOf("top", height / 2), bottom: hero.bottom },
+            works,
+            // 帯が画面の中央付近にある間は、その事例の形のまま止めておく（形が変わり切ってから次の帯へ移る）
+            bands: bands.map((b) => ({ center: b.top + b.height / 2, hold: b.height * BAND_HOLD })),
+            sections: AFTER_WORKS.filter((id) => id !== "contact").map(section),
+            contact: section("contact"),
+            pageEnd: document.documentElement.scrollHeight - height / 2,
           });
-          const head = document.querySelector("#works .section-head");
-          const firstBand = bandSpans[0][0];
-          const worksHead = head ? docTop(head) + head.getBoundingClientRect().height / 2 : (top + firstBand) / 2;
-          let last = bandSpans[bandSpans.length - 1][1];
-          const after = AFTER_WORKS.map((id) => (last = centerOf(id, last + 1)));
-          // ページの一番下までスクロールしたときの、画面中央の位置
-          const end = Math.max(last + 1, document.documentElement.scrollHeight - height / 2);
-          anchors = [top, Math.min(Math.max(worksHead, top + 1), firstBand - 1), ...bandSpans, ...after, end];
         } else if (detail) {
           const shape = detail.dataset.sceneShape;
           frames = detailKeyframes(layout, isShape(shape) ? shape : "knot");
