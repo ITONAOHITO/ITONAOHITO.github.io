@@ -118,12 +118,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <ContactForm />
           <ul className="contact__links label glass">
             <li>
-              <a href={profile.github}>[ GitHub ]</a>
-            </li>
-            <li>
-              <a href={profile.repository}>[ Source code ]</a>
-            </li>
-            <li>
               <button type="button" className="contact__terminal" data-terminal-open>
                 [ &gt;_ Terminal ]
               </button>
@@ -135,7 +129,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </li>
           </ul>
           <p className="contact__note">
-            開発の事例のコードと画面は、勤務先と取引先の資産のため公開していません。事例の絵は、仕組みを説明するために描いたものです。デザインの作品は、掲載できるものを選び、実在の方の氏名を伏せて載せています。
+            このサイトに載せている事例とデザインの作品は、いずれも掲載の許可を得たものです。開発の事例のコードと画面は、勤務先と取引先の資産のため公開していません。事例の絵は、仕組みを説明するために描いたものです。デザインの作品は、実在の方の氏名を伏せて載せています。
           </p>
           <p className="contact__copy label">
             <span>

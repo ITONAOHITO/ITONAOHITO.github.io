@@ -913,6 +913,11 @@ html.is-making-waves * {
   height: var(--slot);
 }
 
+/* 帯と帯の間を空け、次の事例の形へ変わるまでのスクロールの距離を取る（帯の大きさは枠の高さで決まるので変わらない） */
+.bands__slot + .bands__slot {
+  margin-top: calc(var(--slot) * 0.6);
+}
+
 @supports (height: 1svh) {
   .bands__slot {
     --slot: min(40svh, 52vw);
@@ -1752,8 +1757,9 @@ html.is-viewing {
   font-weight: 500;
 }
 
-.orb--button {
-  margin: 40px auto 18px;
+/* 後ろの .orb の margin に負けないよう、2つのクラスで指定する。下は、角の飾り（-20px）の外にも、すりガラスの台の下端まで余裕を取る */
+.orb.orb--button {
+  margin: 56px auto 44px;
   border: 0;
   cursor: pointer;
 }

@@ -22,6 +22,7 @@ export const SHAPES = [
   "laptop", // ノートPC
   "infinity", // 無限のループ（くり返し改善する進め方）
   "hand", // 親指と小指を立てた「電話して」の手（お問い合わせ）
+  "brush", // 絵筆（デザイン）
 ] as const;
 
 export type ShapeName = (typeof SHAPES)[number];
@@ -46,6 +47,7 @@ const EXTENT: Record<ShapeName, number> = {
   laptop: 1.15,
   infinity: 1.45,
   hand: 1.3,
+  brush: 1.3,
 };
 
 /**
@@ -72,6 +74,7 @@ const POSE: Record<ShapeName, Pose> = {
   laptop: { spin: 0, x: 0.62, z: 0, roll: 0 },
   infinity: { spin: 0, x: 0.15, z: 0, roll: 0 },
   hand: { spin: 0, x: 0.1, z: 0, roll: 0 },
+  brush: { spin: 0, x: 0.22, z: 0, roll: 0 },
 };
 
 /** 重みで混ぜた見せ方 */
@@ -309,7 +312,7 @@ const HOME: Record<Layout, HomeFrames> = {
     // 実績：帯の内側で、正面に来た事例の形になる
     work: { x: 0, y: 0, size: 0.82, opacity: 1, tilt: 0.9, tone: "works" },
     after: [
-      { shape: "window", x: -0.6, y: 0.05, size: 1.0, opacity: 0.95, tilt: 1.4, tone: "designs" }, // デザイン：ブラウザの窓
+      { shape: "brush", x: -0.6, y: 0.05, size: 1.1, opacity: 0.95, tilt: 1.4, tone: "designs" }, // デザイン：絵筆
       { shape: "helix", x: 0.6, y: 0.0, size: 1.15, opacity: 0.95, tilt: 1.8, tone: "profile" }, // プロフィール
       { shape: "infinity", x: -0.6, y: 0.05, size: 1.05, opacity: 0.95, tilt: 2.6, tone: "approach" }, // 開発の進め方
       { shape: "stack", x: 0.62, y: 0.0, size: 1.0, opacity: 0.9, tilt: 3.4, tone: "skills" }, // スキル
@@ -324,7 +327,7 @@ const HOME: Record<Layout, HomeFrames> = {
     worksHead: { x: 0, y: -0.7, size: 0.55, opacity: 1, tilt: 0.45, tone: "works" },
     work: { x: 0, y: 0, size: 1.2, opacity: 1, tilt: 0.9, tone: "works" },
     after: [
-      { shape: "window", x: -0.2, y: 0.2, size: 1.15, opacity: 0.45, tilt: 1.4, tone: "designs" },
+      { shape: "brush", x: -0.2, y: 0.2, size: 1.2, opacity: 0.45, tilt: 1.4, tone: "designs" },
       { shape: "helix", x: 0.2, y: 0.2, size: 1.3, opacity: 0.45, tilt: 1.8, tone: "profile" },
       { shape: "infinity", x: -0.2, y: 0.2, size: 1.1, opacity: 0.45, tilt: 2.6, tone: "approach" },
       { shape: "stack", x: 0.2, y: 0.2, size: 1.05, opacity: 0.45, tilt: 3.4, tone: "skills" },

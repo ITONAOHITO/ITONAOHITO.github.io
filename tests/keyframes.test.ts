@@ -54,7 +54,7 @@ describe("stateAt（トップページ）", () => {
     const frames = homeKeyframes("wide", WORKS);
     const n = WORKS.length;
     expect(shapeOf(stateAt(0, frames).weights)).toBe("hand");
-    expect(shapeOf(stateAt(F + n, frames).weights)).toBe("window");
+    expect(shapeOf(stateAt(F + n, frames).weights)).toBe("brush");
     expect(shapeOf(stateAt(F + n + 1, frames).weights)).toBe("helix");
     expect(shapeOf(stateAt(F + n + 2, frames).weights)).toBe("infinity");
     expect(shapeOf(stateAt(F + n + 3, frames).weights)).toBe("stack");

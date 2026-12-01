@@ -4,7 +4,6 @@ export const profile = {
   title: "Webアプリ開発・PM／フルスタックエンジニア",
   lead: "人材サービス会社で、社内のWebアプリと業務システムの開発を、要件定義から設計・実装・運用まで担当しています。",
   github: "https://github.com/ITONAOHITO",
-  repository: "https://github.com/ITONAOHITO/ITONAOHITO.github.io",
   /** 英字の大きな見出し（トップページ） */
   headline: ["FULL-STACK", "ENGINEER & PM"],
   /** 数字は大きな英字、単位は日本語で表示する（prefix + num + unit で元の表記になる） */
@@ -16,7 +15,7 @@ export const profile = {
   ],
   /** icon は技術の名前（ロゴ）か、考え方のキー（components/Icon.tsx の CONCEPTS） */
   strengths: [
-    { icon: "Next.js", text: "Next.js／TypeScript（実務2年以上）とFirebase（GCP）を使ったWebアプリ・Webサイトの要件定義から設計・実装・運用まで（1人でのフルスタック開発）" },
+    { icon: "Next.js", text: "Next.js／TypeScript（実務3年以上）とFirebase（GCP）を使ったWebアプリ・Webサイトの要件定義から設計・実装・運用まで（1人でのフルスタック開発）" },
     { icon: "GCP", text: "GCP（Cloud Run・Secret Manager・IAM）とGitHub Actionsを使った、鍵を置かない安全な連携とCI/CDの構築" },
     { icon: "GAS", text: "GAS（実務4年以上）とGoogle Workspace API（Admin SDK・Calendar・Gmail・Sheets）を使った業務システムの開発と保守運用" },
     { icon: "WordPress", text: "WordPress／PHP（実務3年以上）でのWebサイト・LPの構築と機能開発（応募の自動振り分け、Meta コンバージョンAPI連携）" },
@@ -26,9 +25,8 @@ export const profile = {
     { icon: "Claude", text: "Claude Code・Codexを使った開発（仕様とテストを先に決め、品質を保ちながら短期間で作る）" },
   ],
   about: [
-    "Next.js・TypeScriptでは2年以上、採用ページやサービスページを開発してきました。直近では、Next.js・Firebase・Vertex AIを使ったAI適職診断ツールを1人で開発し、要件定義から約2か月でリリースしました。",
+    "Next.js・TypeScriptでは3年以上、採用ページやサービスページを開発してきました。直近では、Next.js・Firebase・Vertex AIを使ったAI適職診断ツールを1人で開発し、要件定義から約2か月でリリースしました。",
     "社内SEとしては、GCPの組織と権限の設計、GitHub Organizationの管理、ネットワークの調査、Pマーク対応を行っています。SESでは、外資系企業の全支店でPC 2,000台のリプレイスをリーダーとして進めました。",
-    "今後は、Next.js・GCPを使った新規開発に要件定義の段階から参加し、権限・セキュリティ・運用まで見据えた仕組みづくりで貢献したいと考えています。",
   ],
   principles: [
     {
@@ -87,6 +85,6 @@ export const profile = {
   experienceYears: [
     { name: "GAS", years: "4年以上" },
     { name: "WordPress／PHP", years: "3年以上" },
-    { name: "Next.js／TypeScript", years: "2年以上" },
+    { name: "Next.js／TypeScript", years: "3年以上" },
   ],
 } as const;

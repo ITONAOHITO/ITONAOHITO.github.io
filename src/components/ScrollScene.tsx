@@ -34,6 +34,9 @@ const cssVar = (name: string, fallback: string) =>
 /** トップページで、事例の帯のあとに並ぶセクション */
 const AFTER_WORKS = ["designs", "profile", "approach", "skills", "contact"] as const;
 
+/** 帯の中心から上下にこの割合（帯の枠の高さに対して）の間は、その事例の形のまま止めておく */
+const BAND_HOLD = 0.15;
+
 /**
  * 背面に固定した、虹色の金属のような3Dオブジェクト。レイアウトに置くので、ページを移っても消えずに動き続ける。
  * - トップページ：セクションごとに内容に合った形になる。実績では、事例ごとのガラスの帯（data-band の枠の位置）が
@@ -266,14 +269,20 @@ export function ScrollScene() {
             bands.map((b) => b.shape),
           );
           const top = centerOf("top", height / 2);
-          const bandCenters = bands.map((b) => b.top + b.height / 2);
+          // 帯が画面の中央付近にある間は、その事例の形のまま止めておく（形が変わり切ってから次の帯へ移る）
+          const bandSpans = bands.map((b) => {
+            const center = b.top + b.height / 2;
+            const hold = b.height * BAND_HOLD;
+            return [center - hold, center + hold] as const;
+          });
           const head = document.querySelector("#works .section-head");
-          const worksHead = head ? docTop(head) + head.getBoundingClientRect().height / 2 : (top + bandCenters[0]) / 2;
-          let last = bandCenters[bandCenters.length - 1];
+          const firstBand = bandSpans[0][0];
+          const worksHead = head ? docTop(head) + head.getBoundingClientRect().height / 2 : (top + firstBand) / 2;
+          let last = bandSpans[bandSpans.length - 1][1];
           const after = AFTER_WORKS.map((id) => (last = centerOf(id, last + 1)));
           // ページの一番下までスクロールしたときの、画面中央の位置
           const end = Math.max(last + 1, document.documentElement.scrollHeight - height / 2);
-          anchors = [top, Math.min(Math.max(worksHead, top + 1), bandCenters[0] - 1), ...bandCenters, ...after, end];
+          anchors = [top, Math.min(Math.max(worksHead, top + 1), firstBand - 1), ...bandSpans, ...after, end];
         } else if (detail) {
           const shape = detail.dataset.sceneShape;
           frames = detailKeyframes(layout, isShape(shape) ? shape : "knot");

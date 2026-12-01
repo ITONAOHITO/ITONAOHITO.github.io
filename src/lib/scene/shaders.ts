@@ -282,6 +282,40 @@ vec3 hand(vec2 p) {
   return vec3(c * pos.x - sn * pos.y, sn * pos.x + c * pos.y, pos.z);
 }
 
+// ---- 絵筆（デザイン） ----
+// 軸の周りに回した形。uv の横方向（分割が多い）を筆の軸に沿わせ、口金の細かな段もなめらかに出す。縦方向は周りの角度。
+// s：0 で穂先、1 で柄の端。どちらの端も1点に閉じる
+float brushRadius(float s) {
+  if (s < 0.36) {
+    // 穂先：先がとがり、ふくらんでから、口金の手前で少しすぼまる
+    float k = s / 0.36;
+    float r = 0.27 * pow(sin(PI * 0.5 * min(k / 0.7, 1.0)), 0.85);
+    return mix(r, 0.2, smoothstep(0.7, 1.0, k));
+  }
+  if (s < 0.52) {
+    // 口金：金属の筒。柄の側へわずかに細くなり、穂先の側に2本の締め目がある
+    float k = (s - 0.36) / 0.16;
+    float crimp = exp(-pow((k - 0.12) * 22.0, 2.0)) + exp(-pow((k - 0.27) * 22.0, 2.0));
+    return mix(0.21, 0.192, k) + 0.014 * crimp;
+  }
+  // 柄：口金の近くで少し太く、端へ向かって細くなり、端は丸く閉じる
+  float k = (s - 0.52) / 0.48;
+  float r = mix(0.18, 0.082, smoothstep(0.12, 1.0, k)) + 0.022 * sin(PI * clamp(k / 0.32, 0.0, 1.0));
+  float cap = clamp((k - 0.95) / 0.05, 0.0, 1.0);
+  return r * sqrt(1.0 - cap * cap);
+}
+
+vec3 brush(vec2 p) {
+  float s = p.x;
+  float a = p.y * TAU;
+  float r = brushRadius(s);
+  vec3 q = vec3(mix(-1.3, 1.3, s), r * cos(a), r * sin(a));
+  // 穂先が左下、柄が右上になるように斜めに傾ける
+  float c = cos(0.72);
+  float sn = sin(0.72);
+  return vec3(c * q.x - sn * q.y, sn * q.x + c * q.y, q.z);
+}
+
 vec3 shapeById(float id, vec2 p) {
   int i = int(id + 0.5);
   if (i == 0) return sphere(p);
@@ -300,7 +334,8 @@ vec3 shapeById(float id, vec2 p) {
   if (i == 13) return browserWindow(p);
   if (i == 14) return laptop(p);
   if (i == 15) return infinityLoop(p);
-  return hand(p);
+  if (i == 16) return hand(p);
+  return brush(p);
 }
 
 vec3 shape(vec2 p) {
