@@ -8,7 +8,7 @@ export const profile = {
   headline: ["FULL-STACK", "ENGINEER & PM"],
   /** 数字は大きな英字、単位は日本語で表示する（prefix + num + unit で元の表記になる） */
   stats: [
-    { prefix: "", num: "4", unit: "年8ヶ月", label: "IT・Webの実務経験", icon: "career" },
+    { prefix: "", num: "5", unit: "年10ヶ月", label: "IT・Webの実務経験", icon: "career" },
     { prefix: "約", num: "2", unit: "か月", label: "AI適職診断ツールを要件定義からリリース", icon: "launch" },
     { prefix: "", num: "30", unit: "本以上", label: "Webサイト・LPを制作", icon: "sites" },
     { prefix: "", num: "5", unit: "人", label: "チームのPM（進行管理・レビュー・採用）", icon: "team" },

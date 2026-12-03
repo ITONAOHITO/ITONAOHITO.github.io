@@ -398,7 +398,7 @@ export const projects: Project[] = [
     titleEn: "PC ROLLOUT 2,000",
     shape: "laptop",
     summary: "外資系企業の全支店で、対象PC 2,000台のリプレイスとハードウェア・OSの検証",
-    start: { year: 2022, month: 3 },
+    start: { year: 2022, month: 5 },
     end: { year: 2023, month: 9 },
     role: "リーダー",
     teamSize: "5〜7人",

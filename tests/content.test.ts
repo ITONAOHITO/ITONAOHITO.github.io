@@ -14,7 +14,7 @@ const durationsOnSkillSheet: Record<string, string> = {
   "recruit-ads": "1年6ヶ月",
   "internal-systems": "4年6ヶ月",
   websites: "3年2ヶ月",
-  "pc-replacement": "1年7ヶ月",
+  "pc-replacement": "1年5ヶ月",
 };
 
 describe("実績データ", () => {
@@ -37,7 +37,7 @@ describe("実績データ", () => {
   });
 
   it("実績の数字は、元の表記（スキルシート）と同じになる", () => {
-    expect(profile.stats.map((s) => `${s.prefix}${s.num}${s.unit}`)).toEqual(["4年8ヶ月", "約2か月", "30本以上", "5人"]);
+    expect(profile.stats.map((s) => `${s.prefix}${s.num}${s.unit}`)).toEqual(["5年10ヶ月", "約2か月", "30本以上", "5人"]);
   });
 
   it("担当工程はスキルシートの工程名だけを使う", () => {
