@@ -43,5 +43,5 @@ next-env.d.ts
 # local tooling
 /.claude/
 
-# Google Apps Script（clasp）のスクリプトID。公開しない
-/gas/contact/.clasp.json
+# next dev が作る、AIのエージェント向けの説明（手元だけで使う）
+AGENTS.md

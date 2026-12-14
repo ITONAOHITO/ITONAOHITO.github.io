@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Google Apps Script（別の実行環境。Google 側で動く）
-    "gas/**",
   ]),
 ]);
 

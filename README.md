@@ -36,8 +36,7 @@ Webアプリ開発・PM／フルスタックエンジニアとしての実績を
   - タブが裏にあるときは止め、OSで「視差効果を減らす」を選んでいる人には動きを止めて表示する
 - アイコン：技術の名前にはそのロゴ（Simple Icons）、考え方や役割には線のアイコン（Lucide）を付ける。どちらも形のデータだけを使い、ビルド時にSVGとしてHTMLに書き出すので、読み込むJavaScriptは増えない
 - 詳細ページの絵：実際の画面は載せられないので、事例ごとの仕組みをSVGで描いたオリジナルの図
-- お問い合わせ：フッターのフォームから、Google Apps Script のウェブアプリ（`gas/contact`）へ送る。送った内容は個人のGoogleアカウントのスプレッドシートに記録し、同じアカウントのGmailへ通知する。送り先のURLはリポジトリに書かず、ビルドするときに環境変数 `NEXT_PUBLIC_CONTACT_ENDPOINT` から読む（空のあいだはフォームを「準備中」にする。設定のしかたは「ローカルで動かす」）
-  - 公開のURLは誰でも呼べるので、見えない入力欄でのロボット対策、1分あたりの件数の上限、入力の検査（長さ・形式・制御文字）、スプレッドシートで数式として実行させない処理を、送り先で行う
+- お問い合わせ：フッターのフォームから、Google Apps Script のウェブアプリへ送る。送った内容は個人のGoogleアカウントのスプレッドシートに記録し、同じアカウントのGmailへ通知する。送り先のURLはリポジトリに書かず、ビルドするときに環境変数 `NEXT_PUBLIC_CONTACT_ENDPOINT` から読む（空のあいだはフォームを「準備中」にする。設定のしかたは「ローカルで動かす」）。送り先のコードは別の非公開リポジトリで管理している
 - Vitest（期間の計算、3Dの形と色の計算、稲妻の形、ターミナルのコマンド、掲載内容のチェック）
 - GitHub Actions：push と プルリクエストごとに Lint・型チェック・テスト・ビルドを実行し、`main` への push で GitHub Pages に公開
 
@@ -57,7 +56,6 @@ src/
   lib/terminal.ts      ターミナルのコマンド
 public/designs/        デザインの作品の画像（WebP。氏名などはぼかし済み）
 scripts/design-images.mjs  デザインの作品の画像を作るスクリプト
-gas/contact/           お問い合わせの送り先（Google Apps Script。clasp で反映）
 tests/                 Vitest のテスト
 .github/workflows/     CI と GitHub Pages への公開
 ```
@@ -99,7 +97,7 @@ npm run build      # out/ に静的ファイルを書き出し
 echo 'NEXT_PUBLIC_CONTACT_ENDPOINT=https://script.google.com/macros/s/<デプロイID>/exec' > .env.local
 ```
 
-GitHub Actions では、リポジトリの Settings → Secrets and variables → Actions の `CONTACT_ENDPOINT` に同じURLを入れておくと、ビルドのときに渡されます。URLは公開したサイトの JavaScript には書き出されるので、送り先（`gas/contact`）の側で、いたずらへの対策をしています。
+GitHub Actions では、リポジトリの Settings → Secrets and variables → Actions の `CONTACT_ENDPOINT` に同じURLを入れておくと、ビルドのときに渡されます。URLは公開したサイトの JavaScript には書き出されるので、送り先の側で、いたずらへの対策をしています。
 
 ## 掲載内容について
 

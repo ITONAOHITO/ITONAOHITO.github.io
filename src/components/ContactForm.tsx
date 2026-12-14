@@ -5,7 +5,7 @@ import { CONTACT_ENDPOINT } from "@/data/contact";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-/** 送り先（gas/contact/Code.js）が返すエラーの意味 */
+/** 送り先（Google Apps Script）が返すエラーの意味 */
 const ERRORS: Record<string, string> = {
   missing: "お名前・メールアドレス・お問い合わせ内容を入力してください。",
   email: "メールアドレスの形式を確かめてください。",
