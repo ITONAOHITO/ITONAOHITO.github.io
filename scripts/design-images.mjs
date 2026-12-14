@@ -1,6 +1,8 @@
 // 「Designs」に載せるデザインの画像を作る。
 //
-//   node scripts/design-images.mjs <元画像のフォルダ>
+//   node scripts/design-images.mjs <元画像のフォルダ> [作品の slug ...]
+//
+// slug を書くと、その作品だけを作り直す（ほかの作品の画像と一覧はそのまま残す）。元画像のフォルダには、その作品の元画像だけあればよい。
 //
 // 元画像（Figma から書き出した PNG や、アプリの画面を撮った PNG）は、氏名などを隠す前のものなのでリポジトリに入れない。
 // このスクリプトが、次のものを作る。
@@ -12,13 +14,14 @@
 // sharp は Next.js と一緒に入っているものを使う。
 // Figma から 2 倍で書き出した画像に差し替えるときは、SHOTS の scale を 2 にして、もう一度実行する。
 
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 
 const SOURCE = process.argv[2];
+const ONLY = process.argv.slice(3);
 if (!SOURCE) {
-  console.error("使い方: node scripts/design-images.mjs <元画像のフォルダ>");
+  console.error("使い方: node scripts/design-images.mjs <元画像のフォルダ> [作品の slug ...]");
   process.exit(1);
 }
 const PUBLIC_DIR = "public/designs";
@@ -57,6 +60,52 @@ const SHOTS = {
   "care-home": [{ id: "sp", device: "sp", label: "スマホ", file: "care-home.png", scale: 1 }],
   "lervan-lp": [{ id: "sp", device: "sp", label: "スマホ", file: "lervan-lp.png", scale: 1 }],
   "startup-lp": [{ id: "sp", device: "sp", label: "スマホ", file: "startup-lp.png", scale: 1 }],
+  "hr-recruit": [
+    {
+      id: "sp",
+      device: "sp",
+      label: "スマホ",
+      file: "hr-recruit.png",
+      scale: 1,
+      mask: [
+        // 先輩社員のイニシャル（3人）と、写真の上のローマ字の氏名（2人。年と入社の文字に重なる部分は避ける）
+        { x: 38, y: 1950, w: 30, h: 78 },
+        { x: 328, y: 2893, w: 28, h: 80 },
+        { x: 36, y: 3852, w: 28, h: 82 },
+        { x: 16, y: 2852, w: 242, h: 16 },
+        { x: 140, y: 2868, w: 118, h: 14 },
+        { x: 88, y: 3799, w: 303, h: 16 },
+        { x: 210, y: 3815, w: 181, h: 15 },
+        // 取引先の社名（ロゴ・見出し・本文・ボタン）
+        { x: 187, y: 372, w: 60, h: 22 },
+        { x: 20, y: 1010, w: 62, h: 23 },
+        { x: 129, y: 1525, w: 61, h: 23 },
+        { x: 118, y: 1739, w: 47, h: 19 },
+        { x: 113, y: 1856, w: 62, h: 24 },
+        { x: 59, y: 2160, w: 49, h: 22 },
+        { x: 140, y: 2373, w: 52, h: 20 },
+        { x: 11, y: 2449, w: 53, h: 21 },
+        { x: 228, y: 3317, w: 54, h: 21 },
+        { x: 14, y: 4320, w: 53, h: 21 },
+        { x: 118, y: 4748, w: 47, h: 19 },
+        { x: 155, y: 4951, w: 50, h: 21 },
+        { x: 214, y: 5372, w: 50, h: 21 },
+        { x: 118, y: 6184, w: 47, h: 19 },
+        { x: 43, y: 7644, w: 52, h: 20 },
+        { x: 43, y: 7717, w: 52, h: 20 },
+        { x: 239, y: 9624, w: 50, h: 21 },
+        { x: 118, y: 9926, w: 47, h: 19 },
+        { x: 150, y: 10940, w: 90, h: 35 },
+        { x: 204, y: 10993, w: 48, h: 21 },
+        { x: 165, y: 11114, w: 60, h: 16 },
+        // 取引先の住所（勤務地とフッター）
+        { x: 27, y: 7668, w: 325, h: 22 },
+        { x: 27, y: 7742, w: 320, h: 45 },
+        { x: 158, y: 11035, w: 78, h: 21 },
+        { x: 62, y: 11059, w: 272, h: 22 },
+      ],
+    },
+  ],
   "perk-recruit": [
     {
       id: "sp",
@@ -190,10 +239,22 @@ async function composeBoard(shot) {
   return { buffer, width: full, height: total };
 }
 
-const manifest = {};
-rmSync(PUBLIC_DIR, { recursive: true, force: true });
+const unknown = ONLY.filter((slug) => !(slug in SHOTS));
+if (unknown.length > 0) {
+  console.error(`SHOTS にない作品です: ${unknown.join(", ")}`);
+  process.exit(1);
+}
 
-for (const [slug, shots] of Object.entries(SHOTS)) {
+// slug を書いたときは、その作品の画像だけを消して作り直し、一覧のほかの作品はそのまま使う
+const manifest = ONLY.length > 0 ? JSON.parse(readFileSync(DATA_FILE, "utf8")) : {};
+if (ONLY.length > 0) {
+  for (const slug of ONLY) rmSync(join(PUBLIC_DIR, slug), { recursive: true, force: true });
+} else {
+  rmSync(PUBLIC_DIR, { recursive: true, force: true });
+}
+const targets = Object.entries(SHOTS).filter(([slug]) => ONLY.length === 0 || ONLY.includes(slug));
+
+for (const [slug, shots] of targets) {
   mkdirSync(join(PUBLIC_DIR, slug), { recursive: true });
   manifest[slug] = [];
   for (const shot of shots) {
@@ -237,5 +298,11 @@ for (const [slug, shots] of Object.entries(SHOTS)) {
   }
 }
 
-writeFileSync(DATA_FILE, JSON.stringify(manifest, null, 2) + "\n");
+// 一覧は SHOTS の順にそろえる
+const ordered = Object.fromEntries(
+  Object.keys(SHOTS)
+    .filter((slug) => manifest[slug])
+    .map((slug) => [slug, manifest[slug]]),
+);
+writeFileSync(DATA_FILE, JSON.stringify(ordered, null, 2) + "\n");
 console.log(`→ ${DATA_FILE}`);

@@ -193,6 +193,37 @@
       }
     }
   ],
+  "hr-recruit": [
+    {
+      "id": "sp",
+      "device": "sp",
+      "label": "スマホ",
+      "width": 391,
+      "height": 11151,
+      "chunks": [
+        {
+          "src": "/designs/hr-recruit/sp-1.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/hr-recruit/sp-2.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/hr-recruit/sp-3.webp",
+          "height": 3000
+        },
+        {
+          "src": "/designs/hr-recruit/sp-4.webp",
+          "height": 2151
+        }
+      ],
+      "preview": {
+        "src": "/designs/hr-recruit/sp-preview.webp",
+        "height": 1800
+      }
+    }
+  ],
   "perk-recruit": [
     {
       "id": "sp",

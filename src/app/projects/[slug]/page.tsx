@@ -4,6 +4,7 @@ import { Icon } from "@/components/Icon";
 import { PhaseList } from "@/components/PhaseList";
 import { ProjectArt } from "@/components/ProjectArt";
 import { TransitionLink } from "@/components/TransitionLink";
+import { designs } from "@/data/designs";
 import { getProject, projects } from "@/data/projects";
 import { formatDuration, formatPeriod, monthsInclusive } from "@/lib/period";
 
@@ -160,9 +161,23 @@ export default async function ProjectPage({ params }: Props) {
       <section className="detail__section">
         <Heading en="Results">成果・工夫した点</Heading>
         <ul className="results">
-          {project.results.map((result) => (
-            <li key={result}>{result}</li>
-          ))}
+          {project.results.map((result) => {
+            if (typeof result === "string") return <li key={result}>{result}</li>;
+            const design = designs.find((d) => d.slug === result.design);
+            return (
+              <li key={result.text}>
+                {result.text}
+                {design && (
+                  <span className="results__example">
+                    （この成果につながったLPの一例：「{design.title}」）
+                    <TransitionLink href={`/#design-${design.slug}`} direction="back">
+                      デザインを見る →
+                    </TransitionLink>
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 

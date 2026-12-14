@@ -1290,9 +1290,39 @@ html.is-viewing {
   content: "";
 }
 
+.design-viewer__block {
+  margin-top: 20px;
+}
+
+.design-viewer__block-head {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+}
+
+.design-viewer__block .design-viewer__summary,
+.design-viewer__block .design-viewer__points {
+  margin-top: 0;
+}
+
+.design-viewer__scope li {
+  padding: 3px 11px;
+  font-size: 12px;
+}
+
+.design-viewer__result {
+  padding: 12px 14px;
+  border-left: 2px solid var(--ink);
+}
+
+.design-viewer__result p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .design-viewer__facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 12px;
   margin: 20px 0;
   padding: 14px 0;
@@ -2363,6 +2393,13 @@ html.is-debug body::after {
   top: 16px;
   left: 4px;
   font-weight: 500;
+}
+
+.results__example a {
+  margin-left: 4px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .stack {

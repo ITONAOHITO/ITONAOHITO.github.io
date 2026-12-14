@@ -38,7 +38,8 @@ export type Project = {
   phaseNote: string;
   phases: Phase[];
   tasks: { label: string; text: string }[];
-  results: string[];
+  /** design：その成果につながった作品として見せるデザイン（Designs の slug） */
+  results: (string | { text: string; design: string })[];
   stack: {
     infra: string[];
     db: string[];
@@ -292,7 +293,10 @@ export const projects: Project[] = [
       { label: "報告・提案", text: "月次の定例会議で結果を報告し、次の施策を提案" },
     ],
     results: [
-      "広告成果地点はLP応募として、CVR 3.6%、CPA 3,000〜5,000円で運用し、月2名の内定承諾につなげた",
+      {
+        text: "広告成果地点はLP応募として、CVR 3.6%、CPA 3,000〜5,000円で運用し、月2名の内定承諾につなげた",
+        design: "hr-recruit",
+      },
       "企画から制作、広告運用、報告までを1人で担当。広告運用だけでなく、応募後のCRMの設計まで提案・担当した",
       "依頼には当日中に返答し、対応の見通しを伝えた",
     ],

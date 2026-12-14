@@ -16,18 +16,25 @@ export type DesignShot = {
   preview: { src: string; height: number };
 };
 
+/** 担当した工程（作業の順） */
+export const DESIGN_STEPS = ["企画", "構成・WF", "コピー調整", "デザイン", "実装", "広告運用・改善"] as const;
+
+export type DesignStep = (typeof DESIGN_STEPS)[number];
+
 export type Design = {
   slug: string;
   title: string;
   titleEn: string;
   /** 種類（LP・採用サイト・Webアプリなど） */
   kind: string;
-  /** 担当したこと */
-  role: string;
+  /** 担当した工程（DESIGN_STEPS の順に書く） */
+  scope: DesignStep[];
   tools: string[];
   summary: string;
   points: string[];
-  /** 開発の事例があるときは、そのページ */
+  /** 成果（事例のページの成果とつながるときに書く） */
+  result?: string;
+  /** 事例のページがあるときは、そのページ */
   caseSlug?: string;
   shots: DesignShot[];
 };
@@ -36,12 +43,47 @@ type DesignText = Omit<Design, "shots">;
 
 const TEXTS: DesignText[] = [
   {
+    slug: "hr-recruit",
+    title: "未経験人事職の特設採用ページ",
+    titleEn: "HR Career Recruiting",
+    kind: "採用LP",
+    scope: ["企画", "構成・WF", "コピー調整", "デザイン", "実装", "広告運用・改善"],
+    tools: ["Figma", "Figma AI", "Claude", "PHP", "HTML", "CSS", "JavaScript", "Meta広告", "GA4", "GTM"],
+    summary:
+      "未経験から人事職を目指す20代に向けた、特設の採用ページ。Meta広告から来る人の受け皿として、SNSを見て焦る気持ちへの共感から入り、先輩社員3人のキャリアの変化、数字で見る会社、募集要項、応募フォームまでを1ページにまとめました。",
+    points: [
+      "「こんな思いでSNSを見ていませんでしたか？」から始め、広告を見た人の気持ちに寄り添う入口に",
+      "先輩社員3人の入社のきっかけと、入社後のキャリアを年表で見せ、未経験から人事になる道を具体的に",
+      "応募ボタンをページの4か所に置き、フォームは年齢・氏名・電話番号・メールアドレスの4項目に絞る",
+    ],
+    result:
+      "CASE 05 の成果（LP応募のCVR 3.6%、CPA 3,000〜5,000円、月2名の内定承諾）につながったLPの一例です。",
+    caseSlug: "recruit-ads",
+  },
+  {
     slug: "new-graduate",
     title: "新卒採用サイト",
     titleEn: "New Graduate Recruiting",
     kind: "採用サイト",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: [
+      "Figma",
+      "Figma AI",
+      "Claude",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Tailwind CSS",
+      "GSAP",
+      "Motion",
+      "Lenis",
+      "React Hook Form",
+      "Zod",
+    ],
     summary:
       "新卒向けの採用サイト。「何者でもない。だから、何者にでもなれる。」をコピーに、社員インタビュー、数字で見る会社、研修とキャリアの道筋、募集要項、エントリーまでを1ページにまとめました。",
     points: [
@@ -55,8 +97,8 @@ const TEXTS: DesignText[] = [
     title: "AI適職診断ツール",
     titleEn: "AI Career Report",
     kind: "LP・Webアプリ",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: ["Figma", "Figma AI", "Claude", "Next.js（App Router）", "React", "TypeScript", "HTML", "CSS"],
     summary:
       "今の経験・興味・希望条件から、今すぐ狙える仕事と、これから広がる選択肢をレポートにする診断ツールのLP。よくある「タイプ診断」との違いを比べて見せ、診断の流れと考え方まで説明しています。",
     points: [
@@ -71,8 +113,8 @@ const TEXTS: DesignText[] = [
     title: "営業派遣LP",
     titleEn: "Sales Career",
     kind: "採用LP",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: ["Figma", "Figma AI", "Claude", "Node.js", "HTML", "CSS", "JavaScript"],
     summary:
       "営業経験者に向けた、営業職ポジション限定の採用LP。悩み → 解決 → 3つのポイント → キャリアモデル → モデル年収 → 流れ → よくある質問 → エントリーの順で、転職を迷う人の背中を押す構成です。",
     points: [
@@ -86,8 +128,8 @@ const TEXTS: DesignText[] = [
     title: "老人ホーム紹介サービス",
     titleEn: "Care Home Support",
     kind: "LP",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: ["Figma", "Figma AI", "Claude", "Node.js", "HTML", "CSS", "JavaScript"],
     summary:
       "親の施設探しに悩む家族に向けた、老人ホーム・介護施設の無料入居相談サービスのLP。やわらかい緑とイラストで不安を和らげ、ファーストビューから約1分で相談を始められるようにしています。",
     points: [
@@ -101,8 +143,8 @@ const TEXTS: DesignText[] = [
     title: "CA向けキャリア相談LP（Lervan）",
     titleEn: "Career Advisor Career",
     kind: "LP",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: ["Figma", "Figma AI", "Claude", "Node.js", "HTML", "CSS", "JavaScript"],
     summary:
       "キャリアアドバイザー経験者に向けた、キャリア相談サービスのLP。転職だけでなく、年収アップ・働き方・副業・キャリアチェンジの4つの道を、実際に紹介できる求人と並べて比べられる構成です。",
     points: [
@@ -116,8 +158,8 @@ const TEXTS: DesignText[] = [
     title: "起業支援LP（Synapse）",
     titleEn: "Startup Support",
     kind: "LP",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: ["Figma", "Figma AI", "Claude", "Node.js", "HTML", "CSS", "JavaScript"],
     summary:
       "事業アイデアを持つ人に向けた、資金と事業リソースを提供する起業支援プロジェクトのLP。六角形の写真とドットの矢印で、アイデアが事業になっていく流れを表現しました。",
     points: [
@@ -131,8 +173,8 @@ const TEXTS: DesignText[] = [
     title: "特典付き特設採用ページ",
     titleEn: "Special Recruiting",
     kind: "採用LP",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: ["Figma", "Figma AI", "Claude", "PHP", "HTML", "CSS", "JavaScript"],
     summary:
       "このページから応募した人だけの入社特典（提携ジム・エステに毎月通える）を打ち出した、特設の採用ページ。黒を基調に、写真と斜めのレイアウトで勢いを出しています。",
     points: [
@@ -146,8 +188,8 @@ const TEXTS: DesignText[] = [
     title: "事務職志望者向け転職エージェント",
     titleEn: "Office Career Agent",
     kind: "LP",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: ["Figma", "Figma AI", "Claude", "PHP", "HTML", "CSS", "JavaScript"],
     summary:
       "仕事もプライベートも大切にしたい20代の女性に向けた、事務職に特化した転職エージェントのLP。コーラルのグラデーションと吹き出しで、親しみやすさを出しています。",
     points: [
@@ -161,8 +203,8 @@ const TEXTS: DesignText[] = [
     title: "未経験者向けIT業界転職エージェント",
     titleEn: "IT Career Agent",
     kind: "LP",
-    role: "デザイン",
-    tools: ["Figma"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: ["Figma", "Figma AI", "Claude", "PHP", "HTML", "CSS", "JavaScript"],
     summary:
       "IT業界が未経験の人に向けた転職エージェントのLP。青と緑の配色とイラストで、未経験の不安 → サポート内容 → キャリアステップ → 利用者の声の順に、安心感を伝えます。",
     points: [
@@ -176,8 +218,19 @@ const TEXTS: DesignText[] = [
     title: "履歴書・職務経歴書作成ツール",
     titleEn: "AI Resume Builder",
     kind: "Webアプリ",
-    role: "デザイン・実装",
-    tools: ["Next.js", "TypeScript", "Tailwind CSS"],
+    scope: ["構成・WF", "コピー調整", "デザイン", "実装"],
+    tools: [
+      "Figma",
+      "Figma AI",
+      "Claude",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Tailwind CSS",
+    ],
     summary:
       "ステップに沿って入力するだけで、履歴書（JIS様式）と職務経歴書をPDFで作れるWebアプリ。入力と同時に書類のプレビューが更新される画面を、デザインから実装まで担当しました。ここでは、ファーストビューと、入力画面の一部を抜き出して載せています（入力は架空の見本です）。",
     points: [

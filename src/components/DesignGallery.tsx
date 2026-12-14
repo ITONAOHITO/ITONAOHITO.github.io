@@ -46,6 +46,15 @@ export function DesignGallery() {
   // ページを移るなどで一覧がなくなるときは、スクロールの禁止を必ず外す
   useEffect(() => () => document.documentElement.classList.remove("is-viewing"), []);
 
+  // 「/#design-<slug>」で来たとき（事例のページからのリンク）は、その作品を開く
+  useEffect(() => {
+    const i = designs.findIndex((d) => window.location.hash === `#design-${d.slug}`);
+    const opener = i < 0 ? null : document.querySelector<HTMLButtonElement>(`#design-${designs[i].slug} button`);
+    if (!opener) return;
+    const frame = requestAnimationFrame(() => open(i, opener));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   const close = () => dialogRef.current?.close();
 
   // 背景（パネルの外側）をクリックしたら閉じる
@@ -61,7 +70,7 @@ export function DesignGallery() {
         {designs.map((item, i) => {
           const shot = cardShot(item);
           return (
-            <li key={item.slug} className="design-card" data-reveal>
+            <li key={item.slug} id={`design-${item.slug}`} className="design-card" data-reveal>
               <button
                 type="button"
                 className="design-card__open"
@@ -113,6 +122,7 @@ type ViewerProps = { design: Design; no: number; onClose: () => void; onMove: (s
 function Viewer({ design, no, onClose, onMove }: ViewerProps) {
   const [shotId, setShotId] = useState(design.shots[0]?.id);
   const shot = design.shots.find((s) => s.id === shotId) ?? design.shots[0];
+  const caseProject = design.caseSlug ? projects.find((p) => p.slug === design.caseSlug) : undefined;
 
   return (
     <div className="design-viewer__panel glass">
@@ -156,30 +166,46 @@ function Viewer({ design, no, onClose, onMove }: ViewerProps) {
               ))}
             </div>
           )}
-          <p className="design-viewer__summary">{design.summary}</p>
-          <ul className="design-viewer__points">
-            {design.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
+          <section className="design-viewer__block">
+            <h4 className="design-viewer__block-head label">[ Scope ] 担当した工程</h4>
+            <ol className="chips design-viewer__scope">
+              {design.scope.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+          <section className="design-viewer__block">
+            <h4 className="design-viewer__block-head label">[ Overview ] 概要</h4>
+            <p className="design-viewer__summary">{design.summary}</p>
+          </section>
+          <section className="design-viewer__block">
+            <h4 className="design-viewer__block-head label">[ Design points ] 工夫した点</h4>
+            <ul className="design-viewer__points">
+              {design.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </section>
+          {design.result && (
+            <section className="design-viewer__block design-viewer__result">
+              <h4 className="design-viewer__block-head label">[ Result ] 成果</h4>
+              <p>{design.result}</p>
+            </section>
+          )}
           <dl className="design-viewer__facts">
-            <div>
-              <dt className="label">Role</dt>
-              <dd>{design.role}</dd>
-            </div>
             <div>
               <dt className="label">Tools</dt>
               <dd>{design.tools.join(" / ")}</dd>
             </div>
           </dl>
-          {design.caseSlug && (
+          {caseProject && (
             <TransitionLink
-              href={`/projects/${design.caseSlug}/`}
+              href={`/projects/${caseProject.slug}/`}
               className="pill"
-              shape={projects.find((p) => p.slug === design.caseSlug)?.shape}
+              shape={caseProject.shape}
               onClick={onClose}
             >
-              開発の事例を見る →
+              CASE {pad(caseProject.no)} の事例を見る →
             </TransitionLink>
           )}
         </div>

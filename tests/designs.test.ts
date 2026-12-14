@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { designs } from "@/data/designs";
+import { DESIGN_STEPS, designs } from "@/data/designs";
 import { projects } from "@/data/projects";
 
 const publicPath = (src: string) => join(__dirname, "../public", src);
@@ -19,13 +19,32 @@ describe("デザインの作品（Designs）", () => {
     }
   });
 
+  it("担当した工程が1つ以上あり、作業の順に並んでいる", () => {
+    for (const design of designs) {
+      expect(design.scope.length, design.slug).toBeGreaterThan(0);
+      const order = design.scope.map((step) => DESIGN_STEPS.indexOf(step));
+      expect(order, design.slug).toEqual([...order].sort((a, b) => a - b));
+    }
+  });
+
   it("作品の名前（slug）が重ならない", () => {
     expect(new Set(designs.map((d) => d.slug)).size).toBe(designs.length);
   });
 
-  it("開発の事例へのリンクは、あるページだけを指す", () => {
+  it("事例のページへのリンクは、あるページだけを指す", () => {
     for (const design of designs.filter((d) => d.caseSlug)) {
       expect(projects.some((p) => p.slug === design.caseSlug)).toBe(true);
+    }
+  });
+
+  it("事例の成果から見せる作品は、ある作品だけを指し、その作品も事例を指し返す", () => {
+    for (const project of projects) {
+      for (const result of project.results) {
+        if (typeof result === "string") continue;
+        const design = designs.find((d) => d.slug === result.design);
+        expect(design, result.design).toBeDefined();
+        expect(design?.caseSlug, result.design).toBe(project.slug);
+      }
     }
   });
 });

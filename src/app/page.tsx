@@ -66,7 +66,7 @@ export default function Home() {
         <section id="works" className="section">
           <SectionHead no="01" en="Selected Works" jp="実績">
             要件定義から運用まで担当した、{projects.length}
-            つの開発の事例です。取引先の名前と、システムの実際の画面は伏せています。
+            つの開発の事例です。システムの実際の画面は伏せています。
             <span className="bands__hint label">[ 帯をクリックすると、事例の詳しい内容を開きます ]</span>
           </SectionHead>
           {/* 3Dが動く環境では、この枠の位置にガラスの帯を描き、枠の文字は見えなくする（リンクとしては残す） */}
@@ -104,7 +104,7 @@ export default function Home() {
 
         <section id="designs" className="section">
           <SectionHead no="02" en="Designs" jp="デザイン">
-            Figmaでデザインした採用サイト・LPと、Webアプリの画面です。
+            構成（ワイヤーフレーム）とコピーの調整から、デザイン・実装まで担当した採用サイト・LPとWebアプリの画面です。
             <span className="section-head__hint label">
               [ カードを押すと、ページ全体を見られます。実在の方の氏名は伏せています ]
             </span>
