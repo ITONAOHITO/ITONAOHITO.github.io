@@ -6,6 +6,8 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { designs, type Design, type DesignShot } from "@/data/designs";
 import { projects } from "@/data/projects";
 import { asset } from "@/lib/asset";
+import { caseNumber } from "@/lib/site";
+import { useBase } from "@/lib/use-base";
 import { TransitionLink } from "./TransitionLink";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -122,6 +124,7 @@ type ViewerProps = { design: Design; no: number; onClose: () => void; onMove: (s
 function Viewer({ design, no, onClose, onMove }: ViewerProps) {
   const [shotId, setShotId] = useState(design.shots[0]?.id);
   const shot = design.shots.find((s) => s.id === shotId) ?? design.shots[0];
+  const base = useBase();
   const caseProject = design.caseSlug ? projects.find((p) => p.slug === design.caseSlug) : undefined;
 
   return (
@@ -200,12 +203,12 @@ function Viewer({ design, no, onClose, onMove }: ViewerProps) {
           </dl>
           {caseProject && (
             <TransitionLink
-              href={`/projects/${caseProject.slug}/`}
+              href={`${base}/projects/${caseProject.slug}/`}
               className="pill"
               shape={caseProject.shape}
               onClick={onClose}
             >
-              CASE {pad(caseProject.no)} の事例を見る →
+              CASE {pad(caseNumber(base, caseProject.slug) ?? caseProject.no)} の事例を見る →
             </TransitionLink>
           )}
         </div>

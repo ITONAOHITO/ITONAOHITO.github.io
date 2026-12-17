@@ -10,6 +10,7 @@ import {
   PenTool,
   Phone,
   Rocket,
+  Scale,
   Server,
   ShieldCheck,
   Sparkles,
@@ -76,6 +77,7 @@ const CONCEPTS = {
   industry: Building2,
   call: Phone,
   terminal: SquareTerminal,
+  compare: Scale,
 } satisfies Record<string, IconNode>;
 
 export type Concept = keyof typeof CONCEPTS;

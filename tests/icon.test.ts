@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readableColor, techIcon } from "@/components/Icon";
 import { profile } from "@/data/profile";
 
-const CONCEPT_KEYS = ["career", "launch", "sites", "team", "spec", "security", "design", "ai", "network", "frontend", "backend", "automation", "quality"];
+const CONCEPT_KEYS = ["career", "launch", "sites", "team", "spec", "security", "design", "ai", "network", "frontend", "backend", "automation", "quality", "compare"];
 const resolves = (name: string) => CONCEPT_KEYS.includes(name) || techIcon(name) !== null;
 
 describe("techIcon（技術の名前からロゴを選ぶ）", () => {

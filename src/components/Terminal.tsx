@@ -6,7 +6,9 @@ import { projects } from "@/data/projects";
 import { zapScreen } from "@/lib/electric/effects";
 import { TONE_ORDER } from "@/lib/scene/keyframes";
 import { debug, setDebug } from "@/lib/scene/debug";
+import { samePath } from "@/lib/scene/navigation";
 import { makeWave } from "@/lib/scene/tide";
+import { baseOf, withBase } from "@/lib/site";
 import { complete, run, type Action, type Line } from "@/lib/terminal";
 import { transitionTo } from "./TransitionLink";
 
@@ -139,13 +141,17 @@ export function Terminal() {
     const dialog = dialogRef.current;
     switch (action.type) {
       case "goto": {
-        const url = new URL(action.href, window.location.href);
-        const onHome = pathRef.current === "/";
-        if (url.pathname === "/" && onHome) {
+        // DX向けのページ（/dx/ の下）にいるときは、移る先もその中にする
+        const base = baseOf(pathRef.current);
+        const href = withBase(base, action.href);
+        const url = new URL(href, window.location.href);
+        const home = `${base}/`;
+        const onHome = samePath(pathRef.current, home);
+        if (samePath(url.pathname, home) && onHome) {
           document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
         } else {
           const project = projects.find((p) => url.pathname.includes(`/projects/${p.slug}`));
-          transitionTo(router, action.href, project ? "forward" : "back", project?.shape);
+          transitionTo(router, href, project ? "forward" : "back", project?.shape);
         }
         break;
       }

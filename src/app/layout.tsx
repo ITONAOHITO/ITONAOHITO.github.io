@@ -7,7 +7,7 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { ScrollScene } from "@/components/ScrollScene";
 import { Terminal } from "@/components/Terminal";
 import { Tide } from "@/components/Tide";
-import { TransitionLink } from "@/components/TransitionLink";
+import { BackToTop, SiteBrand, SiteNav } from "@/components/SiteNav";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
@@ -35,14 +35,6 @@ export const metadata: Metadata = {
   },
 };
 
-/** extra：狭い画面では隠す項目 */
-const nav = [
-  { href: "/#works", label: "Works" },
-  { href: "/#designs", label: "Designs" },
-  { href: "/#profile", label: "Profile", extra: true },
-  { href: "/#skills", label: "Skills", extra: true },
-];
-
 const year = new Date().getFullYear();
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -58,43 +50,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           本文へ移動
         </a>
         <header className="site-header">
-          <TransitionLink
-            href="/"
-            direction="back"
-            className="brand"
-            aria-label={`${profile.name} ポートフォリオのトップへ`}
-          >
-            <span className="brand__mark">{profile.nameEn}</span>
-            <span className="brand__sub">portfolio</span>
-          </TransitionLink>
+          <SiteBrand nameEn={profile.nameEn} name={profile.name} />
           <nav aria-label="メニュー">
-            <ul className="site-nav">
-              {nav.map((item) => (
-                <li key={item.href} className={item.extra ? "site-nav__extra" : undefined}>
-                  <TransitionLink href={item.href} direction="back">
-                    <span className="br" aria-hidden="true">
-                      [
-                    </span>
-                    {item.label}
-                    <span className="br" aria-hidden="true">
-                      ]
-                    </span>
-                  </TransitionLink>
-                </li>
-              ))}
-              <li>
-                {/* お問い合わせは、どのページにもあるフッターへ（ページを移らない） */}
-                <a href="#contact">
-                  <span className="br" aria-hidden="true">
-                    [
-                  </span>
-                  Contact
-                  <span className="br" aria-hidden="true">
-                    ]
-                  </span>
-                </a>
-              </li>
-            </ul>
+            <SiteNav />
           </nav>
         </header>
 
@@ -123,9 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </button>
             </li>
             <li>
-              <TransitionLink href="/#top" direction="back">
-                [ Back to top ]
-              </TransitionLink>
+              <BackToTop />
             </li>
           </ul>
           <p className="contact__note">

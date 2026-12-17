@@ -633,8 +633,13 @@ html.is-loading .hero__word {
   line-height: 0.9;
 }
 
+.stat__num[data-long] {
+  font-size: clamp(28px, 2.6vw, 42px);
+}
+
 .stat__unit {
   font-size: 14px;
+  white-space: nowrap;
 }
 
 .stat__icon {
@@ -2371,6 +2376,11 @@ html.is-debug body::after {
   color: var(--ink-2);
 }
 
+/* DX向けのページの「課題・打ち手・効果」：最初に読んでほしいので、本文の色にする */
+.definition--point dd {
+  color: var(--ink);
+}
+
 .results {
   margin: 0;
   padding: 0;
@@ -2619,6 +2629,14 @@ html.is-debug body::after {
   }
 }
 
+/* 名前の横の「portfolio」と、メニューの一部（Profile・Skills）は、メニューが1行に収まらない幅で隠す */
+@media (max-width: 720px) {
+  .brand__sub,
+  .site-nav__extra {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .loader {
     display: grid;
@@ -2649,11 +2667,6 @@ html.is-debug body::after {
 @media (max-width: 560px) {
   .brand {
     padding: 8px 13px 7px;
-  }
-
-  .brand__sub,
-  .site-nav__extra {
-    display: none;
   }
 
   .site-nav a {

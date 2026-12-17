@@ -114,7 +114,7 @@ export const projects: Project[] = [
     role: "PM",
     teamSize: "2人",
     industry: "人材サービス",
-    purpose: "履歴書・職務経歴書を、ステップに沿った入力とAIの下書きで短時間に作れるようにし、応募までの手間を減らす",
+    purpose: "Meta広告・リスティング広告・検索エンジンから、転職を考えている顕在層を集客する。社内ツールとしても活用",
     system: "Next.js（静的書き出し）の入力画面と、Cloud Functions・Firestore・Vertex AIで作るPDF作成アプリ。PDFはブラウザ内で作り、サーバーには送らない",
     method: "要件定義書を先に作り、機能ごとにブランチで開発して本番へ反映（Claude Codeを活用）",
     position: "PM兼フルスタックエンジニア（2人体制）",
